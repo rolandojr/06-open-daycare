@@ -56,7 +56,7 @@ export const posts: FeedPost[] = [
     time: "07:50",
     byline: "publicado por vos",
     audience: "Para: toda la sala",
-    body: "El viernes salimos al parque por la mañana. Recuerden mandar gorra y una botellito de agua.",
+    body: "El viernes salimos al parque por la mañana. Recuerden mandar gorra y una botellita de agua.",
     hearts: 8,
     comments: 0,
   },

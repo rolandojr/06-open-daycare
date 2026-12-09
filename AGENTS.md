@@ -66,6 +66,11 @@ Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. Th
 
 - /spec Usaremos esta habilidad para crear las especificaciones
 - /spec-impl Usaremos esta skill para hacer las implementaciones
+- /spec-check Usaremos esta skill para verificar los criterios de aceptación de un spec
+
+## Spec Check - Subagent
+
+- `@spec-check <path-to-spec>` — verifica los criterios de aceptación de un spec usando Playwright para capturas visuales y comparaciones con el mockup. Ejecuta `tsc`, `lint` y `build` automáticamente.
 
  ## Reglas de código 
  - Usar código limpio, nombres, funciones, variables, etc en inglés 

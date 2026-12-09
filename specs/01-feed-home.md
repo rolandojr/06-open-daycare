@@ -1,6 +1,6 @@
 # SPEC 01 — Feed como home (/)
 
-> **Estado:** Implemented
+> **Estado:** Verified
 > **Depende de:** Ninguna (primer spec)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Implementar la pantalla del mockup `references/pantallas/feed.dc.html` como ruta `/`, con datos estáticos tipados (sin auth ni BD) y fidelidad visual idéntica al mockup.
@@ -62,17 +62,17 @@ Convenciones derivadas de `kind` (mapeo en `post-card.tsx`). Valores internos en
 
 ## Criterios de aceptación
 
-- [ ] `npm run dev` arranca sin errores y `/` no lanza errores en consola del navegador.
-- [ ] `/` coincide visualmente con `references/pantallas/feed.dc.html` (sidebar 248px sticky, main con scroll propio, contenido max 760px).
-- [ ] Header exacto: "GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun".
-- [ ] Caja "Compartí un momento…" con avatar "C" e ícono de cámara.
-- [ ] Divisor "PUBLICADO HOY" presente.
-- [ ] Tres posts en orden logro → actividad → anuncio con textos, horas, audiencias y contadores del mockup (3/1, 5/2, 8/0) y "Editar" en cada uno.
-- [ ] El post de actividad muestra el placeholder de foto con borde punteado y texto "Foto · pintando con témperas".
-- [ ] Ningún elemento navega: Niños, Avisos, Mi cuenta, Nueva publicación, composer, Editar, comentarios y logout son inertes.
-- [ ] Fredoka y Nunito se sirven self-hosted (next/font); no hay `<link>` a fonts.googleapis.com en el HTML.
-- [ ] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
-- [ ] `npm run build` compila.
+- [x] `npm run dev` arranca sin errores y `/` no lanza errores en consola del navegador.
+- [x] `/` coincide visualmente con `references/pantallas/feed.dc.html` (sidebar 248px sticky, main con scroll propio, contenido max 760px).
+- [x] Header exacto: "GUARDERÍA · SALA SOLES", "Buenas, Caro", "12 niños · martes 17 jun".
+- [x] Caja "Compartí un momento…" con avatar "C" e ícono de cámara.
+- [x] Divisor "PUBLICADO HOY" presente.
+- [x] Tres posts en orden logro → actividad → anuncio con textos, horas, audiencias y contadores del mockup (3/1, 5/2, 8/0) y "Editar" en cada uno.
+- [x] El post de actividad muestra el placeholder de foto con borde punteado y texto "Foto · pintando con témperas".
+- [x] Ningún elemento navega: Niños, Avisos, Mi cuenta, Nueva publicación, composer, Editar, comentarios y logout son inertes.
+- [x] Fredoka y Nunito se sirven self-hosted (next/font); no hay `<link>` a fonts.googleapis.com en el HTML.
+- [x] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
+- [x] `npm run build` compila.
 
 ## Decisiones
 
