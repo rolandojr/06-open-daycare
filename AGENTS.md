@@ -58,13 +58,19 @@ Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. Th
 - `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts`; data fetching/caching in server components must follow those rules — check the bundled docs (`node_modules/next/dist/docs/`, per the block above) before writing pages that fetch data.
 
 ## MCPs
-- Playwright Screenshots y cualquier cosa relacionada a Playwrite debe estar en la carpeta .playwrite-mcp
-- Gotcha: `@playwright/mcp` writes to `.playwright-mcp/` by default and some files there are already committed to git. When saving via Playwright tools, pass an explicit `filename` under `.playwrite-mcp/` — that is the path `.gitignore` covers (`.playwrite-mcp/*`).
+
+- Playwright: screenshots and any Playwright output go in `.playwright-mcp/` (gitignored).
+- Context7: use it to fetch current framework docs instead of relying on training data.
 
 ## Spec Driven Development - Skills
 
 - /spec Usaremos esta habilidad para crear las especificaciones
 - /spec-impl Usaremos esta skill para hacer las implementaciones
+- /spec-check Usaremos esta skill para verificar los criterios de aceptación de un spec
+
+## Spec Check - Subagent
+
+- `@spec-check <path-to-spec>` — verifica los criterios de aceptación de un spec usando Playwright para capturas visuales y comparaciones con el mockup. Ejecuta `tsc`, `lint` y `build` automáticamente.
 
  ## Reglas de código 
  - Usar código limpio, nombres, funciones, variables, etc en inglés 
