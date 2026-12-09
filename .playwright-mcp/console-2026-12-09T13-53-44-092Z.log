@@ -4,3 +4,5 @@
 [  372760ms] [LOG] [Fast Refresh] done in 19ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
 [ 1181868ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
 [ 1181909ms] [LOG] [Fast Refresh] done in 18ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1845277ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715
+[ 1845386ms] [LOG] [Fast Refresh] done in 70ms @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_1pux2tz4e9ns4._.js:715

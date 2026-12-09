@@ -1,6 +1,6 @@
 # SPEC 01 — Feed como home (/)
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** Ninguna (primer spec)
 > **Fecha:** 2026-12-08
 > **Objetivo:** Implementar la pantalla del mockup `references/pantallas/feed.dc.html` como ruta `/`, con datos estáticos tipados (sin auth ni BD) y fidelidad visual idéntica al mockup.
