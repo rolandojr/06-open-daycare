@@ -37,5 +37,34 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 <!-- END:nextjs-agent-feedback -->
 
+## Project
+
+Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. The app code is still the create-next-app scaffold; the product is specified by static reference mockups, not by code:
+
+- `references/pantallas/*.dc.html` — self-contained HTML design mockups (Spanish screen names: login, feed, ninos, familia-feed, resumen-dia, avisos, …). They open directly in a browser (run on the bundled `dc-runtime`). Treat them as the source of truth for screens, routes, and Spanish UI copy.
+- `references/screenshots/*.png` — rendered references of the same screens.
+- `references/` is read-only input: never "fix" or refactor it. `pantallas/support.js` is a generated runtime file (see its header) — errors reported in it are not app bugs.
+
+## Commands
+
+- `npm run dev` / `npm run build` / `npm run start`
+- `npm run lint` — bare ESLint 10 (flat config in `eslint.config.mjs`); there is no `next lint`. Currently fails with 2 errors in the generated `references/pantallas/support.js`; all `app/` code passes. Don't edit support.js to appease the linter — if needed, exclude `references/**` in the ESLint config instead.
+- Typecheck: `npx tsc --noEmit` (no dedicated script; `next build` also type-checks).
+- No test framework is configured — don't invent or guess test commands.
+
+## Toolchain quirks
+
+- Tailwind v4 is wired through `next.config.ts` Turbopack rules (`@tailwindcss/turbopack`). There is no PostCSS config and `@tailwindcss/postcss` is not installed — don't add either. Design tokens live in `app/globals.css` (`@theme inline`).
+- `cacheComponents` and `partialPrefetching` are enabled in `next.config.ts`; data fetching/caching in server components must follow those rules — check the bundled docs (`node_modules/next/dist/docs/`, per the block above) before writing pages that fetch data.
+
 ## MCPs
 - Playwright Screenshots y cualquier cosa relacionada a Playwrite debe estar en la carpeta .playwrite-mcp
+- Gotcha: `@playwright/mcp` writes to `.playwright-mcp/` by default and some files there are already committed to git. When saving via Playwright tools, pass an explicit `filename` under `.playwrite-mcp/` — that is the path `.gitignore` covers (`.playwrite-mcp/*`).
+
+## Spec Driven Development - Skills
+
+- /spec Usaremos esta habilidad para crear las especificaciones
+- /spec-impl Usaremos esta skill para hacer las implementaciones
+
+ ## Reglas de código 
+ - Usar código limpio, nombres, funciones, variables, etc en inglés 
