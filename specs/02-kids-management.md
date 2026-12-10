@@ -1,6 +1,6 @@
 # SPEC 02 — Gestión de niños y perfil (`/kids`, `/kids/[id]`)
 
-> **Estado:** Approved
+> **Estado:** "Verified
 > **Depende de:** SPEC 01 (feed-home)
 > **Fecha:** 2026-12-09
 > **Objetivo:** Implementar las pantallas `references/pantallas/ninos.dc.html` (`/kids`) y `references/pantallas/perfil-nino.dc.html` (`/kids/[id]`) con datos estáticos tipados, navegación real entre ambas y fidelidad visual idéntica al mockup.
@@ -100,20 +100,20 @@ Perfil (`perfil-nino.dc.html`): solo Mateo tiene datos completos en el mockup �
 
 ## Criterios de aceptación
 
-- [ ] `npm run dev` arranca sin errores y `/kids` y `/kids/1` no lanzan errores en consola del navegador.
-- [ ] `/kids` coincide visualmente con `references/pantallas/ninos.dc.html` (sidebar 248px sticky con Niños activo, main con scroll propio, contenido max 880px, grid 2 columnas).
-- [ ] Header exacto: eyebrow "GESTIÓN", título "Niños", botón "Agregar niño" presente e inerte.
-- [ ] Búsqueda "Buscar niño…" presente y sin funcionalidad (solo visual).
-- [ ] Divisor "SALA SOLES" + "8 niños" presente.
-- [ ] Los 8 cards muestran inicial, nombre completo, "X años · N padres vinculados" (o "sin padres vinculados") y el badge correcto (MANÍ, LACTOSA, VINCULAR) o chevron según el mockup.
-- [ ] Click en un card navega a `/kids/[id]` (ej: Mateo → `/kids/1`).
-- [ ] `/kids/1` coincide visualmente con `references/pantallas/perfil-nino.dc.html` (avatar 84px, "3 años · Sala Soles", card rosa de alergias, datos 12 mar 2022 / Soles / feb 2025, padres Lucía ACTIVA y Diego PENDIENTE).
-- [ ] "Volver a Niños" navega a `/kids`; "Editar", "Resumen del día" y "Vincular otro padre" son inertes.
-- [ ] Sidebar: Feed navega a `/`, Niños navega a `/kids`; Avisos, Mi cuenta, "Nueva publicación" y logout son inertes.
-- [ ] Rutas inexistentes como `/kids/999` e `/kids/abc` retornan 404 de Next.js.
-- [ ] Fredoka y Nunito se sirven self-hosted; no hay `<link>` a fonts.googleapis.com en el HTML.
-- [ ] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
-- [ ] `npm run build` compila.
+- [x] `npm run dev` arranca sin errores y `/kids` y `/kids/1` no lanzan errores en consola del navegador.
+- [x] `/kids` coincide visualmente con `references/pantallas/ninos.dc.html` (sidebar 248px sticky con Niños activo, main con scroll propio, contenido max 880px, grid 2 columnas).
+- [x] Header exacto: eyebrow "GESTIÓN", título "Niños", botón "Agregar niño" presente e inerte.
+- [x] Búsqueda "Buscar niño…" presente y sin funcionalidad (solo visual).
+- [x] Divisor "SALA SOLES" + "8 niños" presente.
+- [x] Los 8 cards muestran inicial, nombre completo, "X años · N padres vinculados" (o "sin padres vinculados") y el badge correcto (MANÍ, LACTOSA, VINCULAR) o chevron según el mockup.
+- [x] Click en un card navega a `/kids/[id]` (ej: Mateo → `/kids/1`).
+- [x] `/kids/1` coincide visualmente con `references/pantallas/perfil-nino.dc.html` (avatar 84px, "3 años · Sala Soles", card rosa de alergias, datos 12 mar 2022 / Soles / feb 2025, padres Lucía ACTIVA y Diego PENDIENTE).
+- [x] "Volver a Niños" navega a `/kids`; "Editar", "Resumen del día" y "Vincular otro padre" son inertes.
+- [x] Sidebar: Feed navega a `/`, Niños navega a `/kids`; Avisos, Mi cuenta, "Nueva publicación" y logout son inertes.
+- [x] Rutas inexistentes como `/kids/999` e `/kids/abc` retornan 404 de Next.js.
+- [x] Fredoka y Nunito se sirven self-hosted; no hay `<link>` a fonts.googleapis.com en el HTML.
+- [x] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
+- [x] `npm run build` compila.
 
 ## Decisiones
 

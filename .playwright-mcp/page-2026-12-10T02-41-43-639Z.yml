@@ -1,0 +1,8 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e4]:
+    - generic [ref=f3e5]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f3e8]
+  - alert [ref=f3e12]
+  - generic [ref=f3e14]:
+    - heading "404" [level=1] [ref=f3e15]
+    - heading "This page could not be found." [level=2] [ref=f3e17]

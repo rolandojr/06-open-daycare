@@ -1,0 +1,69 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e123]:
+    - complementary [ref=f5e124]:
+      - link "OpenDayCare Sala Soles" [ref=f5e125] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f5e130]:
+          - generic [ref=f5e131]: OpenDayCare
+          - generic [ref=f5e132]: Sala Soles
+      - generic [ref=f5e133] [cursor=pointer]: Nueva publicación
+      - navigation [ref=f5e136]:
+        - link "Feed" [ref=f5e137] [cursor=pointer]:
+          - /url: /
+        - link "Niños" [ref=f5e140] [cursor=pointer]:
+          - /url: /kids
+        - generic [ref=f5e145] [cursor=pointer]: Avisos
+        - generic [ref=f5e148] [cursor=pointer]: Mi cuenta
+      - generic [ref=f5e153]:
+        - generic [ref=f5e154]: C
+        - generic [ref=f5e155]:
+          - generic [ref=f5e156]: Caro Giménez
+          - generic [ref=f5e157]: Maestra · Soles
+        - generic "Cerrar sesión" [ref=f5e158] [cursor=pointer]
+    - main [ref=f5e161]:
+      - generic [ref=f5e162]:
+        - link "Volver a Niños" [ref=f5e163] [cursor=pointer]:
+          - /url: /kids
+        - generic [ref=f5e166]:
+          - generic [ref=f5e167]:
+            - generic [ref=f5e168]:
+              - generic [ref=f5e169]: M
+              - generic [ref=f5e170]:
+                - heading "Mateo Fernández" [level=1] [ref=f5e171]
+                - paragraph [ref=f5e172]: 3 años · Sala Soles
+              - generic [ref=f5e173] [cursor=pointer]: Editar
+            - generic [ref=f5e179]:
+              - generic [ref=f5e180]: Alergias y notas
+              - generic [ref=f5e181]: Alergia al maní. Evitar frutos secos. Lleva inhalador en la mochila.
+            - generic [ref=f5e182]:
+              - generic [ref=f5e183]:
+                - generic [ref=f5e184]: Fecha de nacimiento
+                - generic [ref=f5e185]: 12 mar 2022
+              - generic [ref=f5e186]:
+                - generic [ref=f5e187]: Sala
+                - generic [ref=f5e188]: Soles
+              - generic [ref=f5e189]:
+                - generic [ref=f5e190]: Ingreso
+                - generic [ref=f5e191]: feb 2025
+          - generic [ref=f5e192]:
+            - generic [ref=f5e193] [cursor=pointer]: Resumen del día
+            - generic [ref=f5e197]:
+              - generic [ref=f5e198]: PADRES VINCULADOS
+              - generic [ref=f5e199]:
+                - generic [ref=f5e200]:
+                  - generic [ref=f5e201]: L
+                  - generic [ref=f5e202]:
+                    - generic [ref=f5e203]: Lucía Fernández
+                    - generic [ref=f5e204]: Mamá · activa
+                  - generic [ref=f5e205]: ACTIVA
+                - generic [ref=f5e206]:
+                  - generic [ref=f5e207]: D
+                  - generic [ref=f5e208]:
+                    - generic [ref=f5e209]: Diego Fernández
+                    - generic [ref=f5e210]: Papá · invitación enviada
+                  - generic [ref=f5e211]: PENDIENTE
+                - generic [ref=f5e212] [cursor=pointer]: Vincular otro padre
+  - generic [ref=f5e114]:
+    - generic [ref=f5e115]: Drag to move the badge to another corner. To move it with a keyboard, open Preferences and choose Position.
+    - button "Open Next.js Dev Tools" [ref=f5e118]
+  - alert [ref=f5e122]: Mateo Fernández
