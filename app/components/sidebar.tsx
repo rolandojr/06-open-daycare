@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { currentUser } from "../data/feed";
 
 export type SidebarSection = "feed" | "kids" | "notices" | "account";
@@ -10,6 +11,7 @@ interface SidebarProps {
 interface NavItem {
   id: SidebarSection;
   label: string;
+  href?: string;
   icon: ReactNode;
 }
 
@@ -17,6 +19,7 @@ const navItems: NavItem[] = [
   {
     id: "feed",
     label: "Feed",
+    href: "/",
     icon: (
       <svg
         width="19"
@@ -35,6 +38,7 @@ const navItems: NavItem[] = [
   {
     id: "kids",
     label: "Niños",
+    href: "/kids",
     icon: (
       <svg
         width="19"
@@ -99,7 +103,10 @@ const itemInactiveClass = "font-semibold text-[#6E6359]";
 export default function Sidebar({ active }: SidebarProps) {
   return (
     <aside className="sticky top-0 flex h-screen w-[248px] shrink-0 flex-col border-r border-line bg-panel py-6 px-4">
-      <a className="flex cursor-pointer items-center gap-[11px] pt-1 px-2 pb-[22px]">
+      <Link
+        href="/"
+        className="flex cursor-pointer items-center gap-[11px] pt-1 px-2 pb-[22px]"
+      >
         <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[12px] bg-[linear-gradient(155deg,#F8C3A8,#F2937A)]">
           <svg
             width="21"
@@ -121,7 +128,7 @@ export default function Sidebar({ active }: SidebarProps) {
           </div>
           <div className="mt-[2px] text-[11.5px] text-[#A89A8B]">Sala Soles</div>
         </div>
-      </a>
+      </Link>
 
       <a className="mb-[18px] flex w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] p-3 text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,.75)]">
         <svg
@@ -140,17 +147,25 @@ export default function Sidebar({ active }: SidebarProps) {
       </a>
 
       <nav className="flex flex-1 flex-col gap-1">
-        {navItems.map((item) => (
-          <a
-            key={item.id}
-            className={`${itemBaseClass} ${
-              item.id === active ? itemActiveClass : itemInactiveClass
-            }`}
-          >
-            {item.icon}
-            {item.label}
-          </a>
-        ))}
+        {navItems.map((item) => {
+          const className = `${itemBaseClass} ${
+            item.id === active ? itemActiveClass : itemInactiveClass
+          }`;
+          if (item.href) {
+            return (
+              <Link key={item.id} href={item.href} className={className}>
+                {item.icon}
+                {item.label}
+              </Link>
+            );
+          }
+          return (
+            <a key={item.id} className={className}>
+              {item.icon}
+              {item.label}
+            </a>
+          );
+        })}
       </nav>
 
       <div className="mt-[10px] border-t border-line pt-[14px]">
