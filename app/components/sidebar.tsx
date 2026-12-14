@@ -179,7 +179,8 @@ export default function Sidebar({ active }: SidebarProps) {
             </div>
             <div className="text-[12px] text-[#A89A8B]">{currentUser.role}</div>
           </div>
-          <a
+          <Link
+            href="/login"
             title="Cerrar sesión"
             className="flex h-8 w-8 flex-none cursor-pointer items-center justify-center rounded-[10px] bg-background text-[#94887B]"
           >
@@ -195,7 +196,7 @@ export default function Sidebar({ active }: SidebarProps) {
             >
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </aside>
