@@ -1,6 +1,6 @@
 # SPEC 04 — Modal "Agregar niño" sobre `/kids`
 
-> **Estado:** Approved
+> **Estado:** Implemented
 > **Depende de:** SPEC 02 (kids-management)
 > **Fecha:** 2026-12-14
 > **Objetivo:** Implementar el alta de niño de `references/pantallas/agregar-nino.dc.html` como modal overlay sobre `/kids`, con validación de nombre y fecha al guardar y sin persistencia real.
@@ -57,20 +57,20 @@ type AddKidFormErrors = Partial<Record<"fullName" | "birthDate", string>>;
 
 ## Criterios de aceptación
 
-- [ ] `npm run dev` arranca sin errores y abrir/cerrar el modal desde `/kids` no lanza errores en consola del navegador.
-- [ ] `/kids` con el modal cerrado es visualmente idéntico a SPEC 02; el botón conserva gradiente, icono y sombra exactos.
-- [ ] El modal abierto coincide con `references/pantallas/agregar-nino.dc.html`: card centrada max 520px, fondo `#FBF4EC`, borde `#ECE0D0`, radius 24px, fondo de página `#F6ECDF`.
-- [ ] Header exacto: "Cancelar" izquierda, "Agregar niño" centro (Fredoka 18px), "Guardar" derecha, con borde inferior `#ECE0D0`.
-- [ ] Campos exactos con sus placeholders: "Ej. Martina López", "dd/mm/aaaa", "Soles" con chevron, "Ej. Maní, Lactosa", "Indicaciones, medicación, contactos…".
-- [ ] Guardar con el form vacío muestra error inline en nombre y fecha, y el modal no se cierra.
-- [ ] Guardar con fecha inválida (ej. `31/02/2025`) muestra error de fecha; una fecha válida pasa la validación.
-- [ ] Guardar con datos válidos cierra el modal; no aparece toast ni ningún niño nuevo en `/kids`.
-- [ ] Backdrop, Esc y "Cancelar" cierran el modal descartando lo escrito.
-- [ ] Reabrir el modal muestra los campos vacíos y sin errores (estado reseteado).
-- [ ] El modal declara `role="dialog"` y `aria-modal="true"`, y el foco va al campo nombre al abrirse.
-- [ ] Fredoka y Nunito se sirven self-hosted; no hay `<link>` a fonts.googleapis.com en el HTML.
-- [ ] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
-- [ ] `npm run build` compila.
+- [x] `npm run dev` arranca sin errores y abrir/cerrar el modal desde `/kids` no lanza errores en consola del navegador.
+- [x] `/kids` con el modal cerrado es visualmente idéntico a SPEC 02; el botón conserva gradiente, icono y sombra exactos.
+- [x] El modal abierto coincide con `references/pantallas/agregar-nino.dc.html`: card centrada max 520px, fondo `#FBF4EC`, borde `#ECE0D0`, radius 24px, fondo de página `#F6ECDF`.
+- [x] Header exacto: "Cancelar" izquierda, "Agregar niño" centro (Fredoka 18px), "Guardar" derecha, con borde inferior `#ECE0D0`.
+- [x] Campos exactos con sus placeholders: "Ej. Martina López", "dd/mm/aaaa", "Soles" con chevron, "Ej. Maní, Lactosa", "Indicaciones, medicación, contactos…".
+- [x] Guardar con el form vacío muestra error inline en nombre y fecha, y el modal no se cierra.
+- [x] Guardar con fecha inválida (ej. `31/02/2025`) muestra error de fecha; una fecha válida pasa la validación.
+- [x] Guardar con datos válidos cierra el modal; no aparece toast ni ningún niño nuevo en `/kids`.
+- [x] Backdrop, Esc y "Cancelar" cierran el modal descartando lo escrito.
+- [x] Reabrir el modal muestra los campos vacíos y sin errores (estado reseteado).
+- [x] El modal declara `role="dialog"` y `aria-modal="true"`, y el foco va al campo nombre al abrirse.
+- [x] Fredoka y Nunito se sirven self-hosted; no hay `<link>` a fonts.googleapis.com en el HTML.
+- [x] `npx tsc --noEmit` y `npm run lint` sin errores nuevos en `app/` (los 2 preexistentes de `references/pantallas/support.js` no cuentan).
+- [x] `npm run build` compila.
 
 ## Decisiones
 
