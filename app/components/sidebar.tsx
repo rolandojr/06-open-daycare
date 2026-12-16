@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import NewPostModal from "./new-post-modal";
 import { currentUser } from "../data/feed";
 
 export type SidebarSection = "feed" | "kids" | "notices" | "account";
@@ -130,21 +131,7 @@ export default function Sidebar({ active }: SidebarProps) {
         </div>
       </Link>
 
-      <a className="mb-[18px] flex w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] p-3 text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,.75)]">
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 5v14M5 12h14" />
-        </svg>
-        Nueva publicación
-      </a>
+      <NewPostModal variant="sidebar" />
 
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
