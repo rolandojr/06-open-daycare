@@ -1,5 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "lsp": true,
+  "references": {
+    "docs": {
+      "path": "../07-DB-Schema",
+      "description": "Database Schema"
+    }
+  },
   "mcp": {
     "playwright": {
       "type": "local",

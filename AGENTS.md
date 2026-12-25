@@ -61,6 +61,7 @@ Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. Th
 
 - Playwright: screenshots and any Playwright output go in `.playwright-mcp/` (gitignored).
 - Context7: use it to fetch current framework docs instead of relying on training data.
+- Supabase (remote, OAuth): connected to project ref `azbsthhmkpltdwmhzudb` (features: docs, account, database, debugging, development, functions, branching, feedback, notebooks). Server config lives in `~/.config/opencode/opencode.jsonc`; if auth expires run `opencode mcp auth supabase`. Use it for schema inspection, migrations, SQL execution, logs, and project management against the real database instead of guessing — never expose or commit service keys or secrets.
 
 ## Spec Driven Development - Skills
 
@@ -71,6 +72,11 @@ Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. Th
 ## Spec Check - Subagent
 
 - `@spec-check <path-to-spec>` — verifica los criterios de aceptación de un spec usando Playwright para capturas visuales y comparaciones con el mockup. Ejecuta `tsc`, `lint` y `build` automáticamente.
+
+## Supabase Skills (`.agents/skills/`)
+
+- `supabase` — usar en cualquier tarea que involucre Supabase (Database, Auth, RLS, Edge Functions, Realtime, Storage, CLI o MCP). Supabase cambia con frecuencia: verificar contra el changelog y la documentación actual antes de implementar, y verificar cada fix con una query de prueba.
+- `supabase-postgres-best-practices` — cargar ANTES de escribir o modificar SQL, esquemas, migraciones, índices, triggers, políticas RLS, o al diagnosticar queries lentos / timeouts / locks. Reglas de rendimiento y diseño priorizadas por impacto.
 
  ## Reglas de código 
  - Usar código limpio, nombres, funciones, variables, etc en inglés 
