@@ -87,6 +87,12 @@ Reglas del patrón:
 - /spec-impl Usaremos esta skill para hacer las implementaciones
 - /spec-check Usaremos esta skill para verificar los criterios de aceptación de un spec
 
+### Ubicación de specs
+
+- Specs de base de datos (esquema, migraciones, RLS, seeds, SQL, tablas Supabase): van en `specs/database/NN-slug.md`.
+- Specs de UI/pantallas y demás: van en `specs/NN-slug.md` (raíz).
+- La numeración NN es global y secuencial entre `specs/` y `specs/database/` (hoy: 01–06 en raíz, 07–08 en `specs/database/`). El siguiente spec usa el número mayor existente + 1.
+
 ## Spec Check - Subagent
 
 - `@spec-check <path-to-spec>` — verifica los criterios de aceptación de un spec usando Playwright para capturas visuales y comparaciones con el mockup. Ejecuta `tsc`, `lint` y `build` automáticamente.
