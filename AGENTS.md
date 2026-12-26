@@ -63,6 +63,24 @@ Next.js 16.5.1 (App Router) + React 19 + TypeScript strict + Tailwind CSS v4. Th
 - Context7: use it to fetch current framework docs instead of relying on training data.
 - Supabase (remote, OAuth): connected to project ref `azbsthhmkpltdwmhzudb` (features: docs, account, database, debugging, development, functions, branching, feedback, notebooks). Server config lives in `~/.config/opencode/opencode.jsonc`; if auth expires run `opencode mcp auth supabase`. Use it for schema inspection, migrations, SQL execution, logs, and project management against the real database instead of guessing — never expose or commit service keys or secrets.
 
+## Migraciones (Supabase)
+
+El esquema vive versionado en `supabase/migrations/` y se aplica al proyecto remoto (`azbsthhmkpltdwmhzudb`) vía MCP `apply_migration` — sin Supabase CLI ni tokens de servicio. Flujo obligatorio para todo cambio de esquema:
+
+1. Escribir el `.sql` del cambio (identificadores DDL en inglés; seed solo si el spec lo pide).
+2. Aplicarlo con MCP `apply_migration` (name en snake_case, p. ej. `create_daycares`).
+3. Guardar `supabase/migrations/<version-devuelta>_<name>.sql` con el SQL exacto aplicado. La versión la asigna el MCP (`YYYYMMDDHHMMSS`, UTC, monotónica respecto al último remoto) — nunca inventar un timestamp. Si la respuesta no trae la versión, leerla de `supabase_migrations.schema_migrations`.
+4. Verificar paridad de historial: cada entrada de `supabase_list_migrations` coincide 1:1 (versión y nombre) con un archivo local en `supabase/migrations/`, y viceversa.
+5. Verificar el resultado con `execute_sql` (estructura, seeds, RLS) y revisar advisors con `get_issues` (security/performance/health) — sin problemas nuevos.
+
+Reglas del patrón:
+
+- Nombre de archivo: `<YYYYMMDDHHMMSS>_<nombre_snake_case>.sql`.
+- El archivo local usa la versión exacta devuelta por `apply_migration` — espejo exacto del remoto, sin drift.
+- Identificadores DDL en inglés (regla del repo); datos demo visibles (nombres propios) según el diccionario `docs`.
+- Toda tabla de `public` nace con RLS activado (deny-all hasta que existan policies reales).
+- Paridad historial local↔remoto verificada en cada spec futuro.
+
 ## Spec Driven Development - Skills
 
 - /spec Usaremos esta habilidad para crear las especificaciones
